@@ -1,0 +1,48 @@
+mkdir docker-bind-mount
+cd docker-bind-mount
+mkdir html
+cd html
+vi index.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Khavya's Website</title>
+</head>
+<body>
+    <h1>Hello! Welcome to Khavya's Website</h1>
+    <p>This is the Old Website Content</p>
+</body>
+</html>
+
+vi compose.yaml
+services:
+  nginx:
+    image: nginx:latest
+    container_name: khavya-nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+
+docker compose up -d
+docker ps
+docker images
+docker compose ps
+curl http://localhost:8080
+
+#Update
+vi html/index.html
+curl http://localhost:8080
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Khavya's Website</title>
+</head>
+<body>
+    <h1>Hello! Welcome to Khavya's Website</h1>
+    <p>This is the updated Website Content</p>
+    <h2>Docker Bind Mount Successfully Updated!</h2>
+</body>
+</html>
+
+docker inspect khavya-nginx
