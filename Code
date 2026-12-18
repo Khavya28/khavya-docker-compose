@@ -1,5 +1,14 @@
 mkdir docker-bind-mount
 cd docker-bind-mount
+vi compose.yaml
+services:
+  nginx:
+    image: nginx:latest
+    container_name: khavya-nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
 mkdir html
 cd html
 vi index.html
@@ -14,15 +23,7 @@ vi index.html
 </body>
 </html>
 
-vi compose.yaml
-services:
-  nginx:
-    image: nginx:latest
-    container_name: khavya-nginx
-    ports:
-      - "8080:80"
-    volumes:
-      - ./html:/usr/share/nginx/html:ro
+
 
 docker compose up -d
 docker ps
